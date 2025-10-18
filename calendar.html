@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .calendar {
+            width: 450px;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+        .calendar-header {
+            text-align: center;
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background-color: #007bff;
+            color: white;
+        }
+        .calendar-days div {
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .calendar-dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .calendar-dates div {
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ddd;
+            min-height: 40px; /* Ensure consistent cell height */
+        }
+        .empty-cell {
+            background-color: #f0f0f0;
+        }
+        .today {
+            background-color: #ffdd57;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="calendar">
+        <div class="calendar-header" id="calendar-month-year"></div>
+        <div class="calendar-days">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+        <div class="calendar-dates" id="calendar-dates">
+            <!-- Dates will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        function generateCalendar(year, month) {
+            const calendarDates = document.getElementById('calendar-dates');
+            calendarDates.innerHTML = ''; // Clear previous dates
+
+            const monthYearHeader = document.getElementById('calendar-month-year');
+            const date = new Date(year, month);
+            monthYearHeader.textContent = date.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+            const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0 for Sunday, 1 for Monday, etc.
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Add empty cells for the days before the 1st of the month
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.classList.add('empty-cell');
+                calendarDates.appendChild(emptyCell);
+            }
+
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateCell = document.createElement('div');
+                dateCell.textContent = day;
+                const today = new Date();
+                if (year === today.getFullYear() && month === today.getMonth() && day === today.getDate()) {
+                    dateCell.classList.add('today');
+                }
+                calendarDates.appendChild(dateCell);
+            }
+        }
+
+        // Generate calendar for the current month
+        const today = new Date();
+        generateCalendar(today.getFullYear(), today.getMonth());
+    </script>
+</body>
+</html>

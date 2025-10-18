@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZUG ZUG</title>
+</head>
+<body>
+        <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .month-header {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .day-name {
+            font-weight: bold;
+        }
+        .today {
+            background-color: #e0ffe0;
+            font-weight: bold;
+        }
+        .empty-day {
+            background-color: #f9f9f9;
+        }
+        .andrey {
+            background-color: darkgreen;
+        }
+        .george {
+            background-color: indianred;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="month-header">October 2025</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="day-name">Sun</th>
+                <th class="day-name">Mon</th>
+                <th class="day-name">Tue</th>
+                <th class="day-name">Wed</th>
+                <th class="day-name">Thu</th>
+                <th class="day-name">Fri</th>
+                <th class="day-name">Sat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="empty-day"></td>
+                <td class="empty-day"></td>
+                <td class="empty-day"></td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>6</td>
+                <td>7</td>
+                <td>8</td>
+                <td>9</td>
+                <td>10</td>
+                <td>11</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>13</td>
+                <td>14</td>
+                <td>15</td>
+                <td>16</td>
+                <td>17</td>
+                <td class="today">18</td> <!-- Example: Today's date -->
+            </tr>
+            <tr>
+                <td class="george">19</td>
+                <td class="george">20</td>
+                <td class="george">21</td>
+                <td class="george">22</td>
+                <td class="george">23</td>
+                <td class="george">24</td>
+                <td class="george">25</td>
+            </tr>
+            <tr>
+                <td class="andrey">26</td>
+                <td class="andrey">27</td>
+                <td class="andrey">28</td>
+                <td class="andrey">29</td>
+                <td class="andrey">30</td>
+                <td class="andrey">31</td>
+                <td class="empty-day"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
