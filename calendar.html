@@ -47,7 +47,7 @@
             padding: 20px;
             text-align: center;
             border: 1px solid #ddd;
-            min-height: 40px; /* Ensure consistent cell height */
+            min-height: 40px; 
         }
         .empty-cell {
             background-color: #f0f0f0;
@@ -55,7 +55,16 @@
         .today {
             background-color: #ffdd57;
             font-weight: bold;
-        }
+        }.my-box {
+            width: 300px; 
+            height: 150px; 
+            background-color: lightblue; 
+            border: 2px solid darkblue; 
+            border-radius: 10px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+}
     </style>
 </head>
 <body>
@@ -110,5 +119,6 @@
         const today = new Date();
         generateCalendar(today.getFullYear(), today.getMonth());
     </script>
+            <div class="my-box"> Andrey</div>
 </body>
 </html>
